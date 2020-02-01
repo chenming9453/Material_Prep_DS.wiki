@@ -15,3 +15,8 @@
 - **None** is like NA in R,any number/string cannot be **None**.Use **if xx is not None** to determine
 
 5. 733
+
+1010. Pairs of Songs With Total Durations Divisible by 60
+- cannot use two for loops: time limits
+- use space to reduce time
+
