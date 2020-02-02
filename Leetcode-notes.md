@@ -20,3 +20,5 @@
 - cannot use two for loops: time limits
 - use space to reduce time
 
+289. Game of Life
+
