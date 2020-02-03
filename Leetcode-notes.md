@@ -19,9 +19,13 @@
 - cannot use two for loops: time limits
 - use space to reduce time
 
-6. Game of Life(289)
+6. Game of Life (289)
 
-7. Minimum Window Substring(76)
+7. Minimum Window Substring (76)
+
+8. Spiral matrix (54/59)
+
+
 
 random sampling with/without replacement:
 ``` 
