@@ -1,4 +1,25 @@
-**Understand the problem first!!!**
+# Python key points:
+
+1. random sampling with/without replacement:
+```
+import numpy as np
+a = [1, 3, 5]
+np.random.choice(a, size=10, replace=True)
+```
+2. better way to created 2D list:
+```
+rows, cols = 5, 5
+arr = [[0 for i in range(cols)] for j in range(rows)] 
+```
+
+2.列表(list), 多维数组(np.ndarray)和矩阵(np.matrix)的区别：
+list: list可以包含任意类型的对象，list不支持索引 ```a[1,1] -> a[1][1]```
+np.array: 所有元素有一个相同数据类型(dtype), 不过大小不是固定的。np.array对于大计算量的性能非常好, 所以list要做运算的时候一定要先转为array(np.array(a_list)).
+np.matrix: np.array的子类，只是二维的
+
+
+
+# Leetcode notes
 
 1. Two Sum(1)
 - **enumerate** to gain index and elements at the same time
@@ -26,9 +47,3 @@
 8. Spiral matrix (54/59)
 
 
-
-random sampling with/without replacement:
-``` 
-import numpy as np
-a = [1, 3, 5]
-np.random.choice(a, size=10, replace=True)
