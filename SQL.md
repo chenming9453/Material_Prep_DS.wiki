@@ -81,4 +81,10 @@
  WHERE players.state = 'GA'
   ```
 
+5. join: inner join, outer join, left join, right join 
+
+
+
+
+
 
