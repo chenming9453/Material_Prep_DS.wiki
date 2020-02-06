@@ -81,8 +81,22 @@
  WHERE players.state = 'GA'
   ```
 
-5. join: inner join, full outer join, left join, right join  [illustration](https://joins.spathon.com/)
+5. join: inner join, full outer join, left join, right join  [illustration](https://joins.spathon.com/). we can filter the join results using WHERE(processed after joining) or ONE(processed before joining)
 
+6. UNION: similar to rbind in R, only obtain distinct rows. to append all values, using UNION ALL
+
+7. data type: CHAR, VARCHAR, BOOL, INT, FLOAT, FLOAT, DECIMAL... [full list(https://www.w3schools.com/sql/sql_datatypes.asp). To change data type using   ```CAST(column_name AS integer) and column_name::integer produce the same result.  ```
+
+8. Subquery: 
+  ```
+SELECT sub.*
+  FROM (
+        SELECT *
+          FROM tutorial.sf_crime_incidents_2014_01
+         WHERE day_of_week = 'Friday'
+       ) sub
+ WHERE sub.resolution = 'NONE'
+  ```
 
 
 
