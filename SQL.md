@@ -73,4 +73,12 @@
    GROUP BY 1 
   ```
  
- 4. 
+ 4. Aliases in SQL
+  ```
+ SELECT players.school_name,
+       players.player_name
+ FROM benn.college_football_players players #benn.college_football_players -> players
+ WHERE players.state = 'GA'
+  ```
+
+
