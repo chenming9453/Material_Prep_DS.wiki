@@ -1,5 +1,69 @@
 # Python key points:
 
+## list:
+
+```
+#create list
+list1 = ['Google', 'Runoob', 1997, 2000]
+list2 = [1, 2, 3, 4, 5, 6, 7 ]
+['Hi'] * 4
+[1,2,3]+[4,5,6]
+list3 = list2.copy()
+list1.insert(3,'Baidu')
+list3.extend(list1)
+list3.append('Huawei') 
+
+#index and modify
+3 in list2
+list2[2:]
+list2[-2]
+list1[1]='apple'
+list1.index('Google')
+list1.reverse() 
+#delete
+del list1[2]
+list1.remove('1997')
+list1.pop(2)
+
+#sort
+def takeSecond(elem):
+    return elem[1]
+random = [(2, 2), (3, 4), (4, 1), (1, 3)]
+random.sort(key=takeSecond)
+
+sorted("This is a test string from Andrew".split(), key=str.lower)
+
+student_tuples = [('john', 'A', 15),('jane', 'B', 12),('dave', 'B', 10),]
+sorted(student_tuples, key=lambda x:x[2])
+```
+
+## dictionary:
+
+```
+#create dictionary 
+dict = {'Alice': '2341', 'Beth': '9102', 'Cecil': '3258'} 
+dict2 = dict.fromkeys(('name','age','sex'), 10) 
+dict3 = dict2.copy() #copy
+
+#indexing and modify
+dict['Alice']
+dict.get['Alice']
+dict.setdefault('Cm',None) #if 'Cm' exist, return the value, otherwise add 'Cm':None to the dict
+'Alice' in dict #return True or False
+dict['Alice'] = '1994' #add or modify
+dict.update({'Sex':'female'}) #add
+del dict['Alice'] #delete Alice
+dict.pop('Alice') #delete Alice
+dict.popitem() #delete the last item
+
+# Traverse 
+print(list(dict.keys())) #tranform all keys into a list
+print(list(dict.values())) # tranform all values into a list
+for i in dict.items():
+    print(i)
+```
+
+
 1. random sampling with/without replacement:
 ```
 import numpy as np
