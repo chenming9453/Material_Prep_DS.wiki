@@ -87,6 +87,17 @@ end = time.clock()
 print(end-start)
 ```
 
+4. map: similar to apply in R
+
+```
+>>>def square(x) :           
+      return x ** 2
+>>> map(square, [1,2,3,4,5])   
+[1, 4, 9, 16, 25]
+>>> list(map(lambda x: x ** 2, [1, 2, 3, 4, 5])) #have to add list to map in Python 3
+[1, 4, 9, 16, 25]
+```
+
 
 # Leetcode notes
 
@@ -152,10 +163,30 @@ Q: why similar codes yield different running times?
 
  - reverse traverse list: ```for elem in bag[::-1]```
 
- - use generator: 如果一个函数至少包含一个yield声明(当然它也可以包含其他yield或return)，那么它就是一个generator。yield和return都会让函数返回一些东西，区别在于，return声明彻底结束一个函数，而yield声明是暂停函数，保存它的所有状态，并且后续被调用后会继续执行。 generator函数被调用的时候，会返回一个iterator对象，但是函数并不会立即开始执行.__iter__()和__next__()方法被自动实现，所以可以使用next()函数对返回的此iterator对象进行迭代.一旦一个generator 执行到yield语句，generator函数暂停，程序控制流被转移到调用方。在对generator的连续调用之间，generator的本地变量和状态会被保存。最终，generator函数终止，再调用generator会引发StopIteration异常。
-generator表达式的语法类似于python的list comprehension，只是方括号被替换为了圆括号而已。list comprehension和generator表达式的主要区别在于，前者产生全部的list，后者每次仅产生一项。它们有些懒惰，仅在接到请求的时候才会产生输出。因此，generator表达式比list comprehension更加节省内存。
+ - use list comprehensions: 
 ```
-Ex:
+Ex1:
+flattened = []
+for row in matrix:
+    for n in row:
+        flattened.append(n)
+
+flattened = [n for row in matrix for n in row]
+
+Ex2:
+doubled_odds = []
+for n in numbers:
+    if n % 2 == 1:
+        doubled_odds.append(n * 2)
+
+doubled_odds = [n * 2 for n in numbers if n % 2 == 1]
+```
+
+
+ - use generator: generator表达式的语法类似于python的list comprehension，只是方括号被替换为了圆括号而已。list comprehension和generator表达式的主要区别在于，前者产生全部的list，后者每次仅产生一项，仅在接到请求的时候才会产生输出。因此，generator表达式比list comprehension更加节省内存。如果一个函数至少包含一个yield声明(当然它也可以包含其他yield或return)，那么它就是一个generator。yield和return都会让函数返回一些东西，区别在于，return声明彻底结束一个函数，而yield声明是暂停函数，保存它的所有状态，并且后续被调用后会继续执行。 generator函数被调用的时候，会返回一个iterator对象，但是函数并不会立即开始执行。__iter__()和__next__()方法被自动实现，所以可以使用next()函数对返回的此iterator对象进行迭代。一旦一个generator 执行到yield语句，generator函数暂停，程序控制流被转移到调用方。在对generator的连续调用之间，generator的本地变量和状态会被保存。最终，generator函数终止，再调用generator会引发StopIteration异常。
+
+```
+Ex1:
 >>> my_list = [1, 3, 6, 10]  
 >>> a = (x**2 for x in my_list)  
 >>> print(a)
@@ -173,7 +204,7 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 StopIteration
 
-Ex:
+Ex2:
 >>> list=[1,2,3,4]
 >>> it = iter(list)
 >>> print(it)
@@ -187,7 +218,7 @@ Ex:
 >>> print(next(it))
 4
 
-Ex:
+Ex3:
 >>> def PowTwoGen(max = 0):  
         n = 0  
         while n < max:  
@@ -203,12 +234,6 @@ Ex:
 >>> next(x)
 4
 ```
-
- - use list comprehensions:   
-
-
-
-
 
 937. Reorder Data in Log Files
 
