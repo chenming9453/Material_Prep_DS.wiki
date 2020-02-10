@@ -96,7 +96,23 @@ print(end-start)
 - unlike R, logics are **True** or **False**
 - consider conditions using if/elif
 
+21. Merge Two Sorted Lists
+keypoint: add self before the function when using iteration within the function
+```
+class Solution:
+    def mergeTwoLists(self, l1, l2):
+        ...
+            l1.next = self.mergeTwoLists(l1.next, l2)
+            return l1
+         ...
+```
+
+
+53. Maximum Subarray: treat the previous array as a whole and compare its maximum value with the next
+
 54/59. Spiral matrix 
+
+70. Climbing Stairs
 
 76. Minimum Window Substring 
 
@@ -125,37 +141,79 @@ def cm(left,right):
 - cannot use two for loops: time limits
 - use space to reduce time
 
+121. Best Time to Buy and Sell Stock
+Q: why similar codes yield different running times?
 
-136
-581
-206
-437
-234
-283
-155
-21. Merge Two Sorted Lists
-keypoint: add self before the function when using iteration within the function
-```
-class Solution:
-    def mergeTwoLists(self, l1, l2):
-        ...
-            l1.next = self.mergeTwoLists(l1.next, l2)
-            return l1
-         ...
-```
+ - avoid using ```for i in range(len(bag))```, use ```for i in bag``` or ```for index,element in enumerate(bag)```.
 
-617
-53. Maximum Subarray: treat the previous array as a whole and compare its maximum value with the next
-104
-169
-141
-226
-160
-198
-448
-543
-70. Climbing Stairs
-121
+ - exchange a and b: a,b = b,a
+
+ - reverse traverse list: ```for elem in bag[::-1]```
+
+ - use generator: 
+
+```
+mygenerator = (x*x for x in range(3))
+   for i in mygenerator:
+       print(i)
+```
+instead of 
+```
+listTest = [x*x for x in range(3)]
+   for i in listTest:
+       print(i)
+```
+ - use list comprehensions:   
+
+937. Reorder Data in Log Files
+
+994
+
+572
+
+819
+
+1099
+
+200
+
+146
+
+5
+
+3
+
+138
+
+253
+
+973
+
+49
+
+240
+
+380
+
+127
+
+347
+
+348
+
+692
+
+957
+
+103
+
+545
+
+
+
+
+
+
 
 
 
