@@ -21,7 +21,7 @@ list1[1]='apple'
 list1.index('Google')
 list1.reverse() 
 #delete
-del list1[2]
+del list[0:2]
 list1.remove('1997')
 list1.pop(2)
 
@@ -88,31 +88,79 @@ print(end-start)
 
 # Leetcode notes
 
-1. Two Sum(1)
+1. Two Sum
 - **enumerate** to gain index and elements at the same time
 - Unlike R, **remove, del, pop** will remove elements of the original list, so avoid using them when you do not want to change the original list
 
-2. Valid Parentheses(20): stack: LIFO <-> queue: FIFO
+20. Valid Parentheses: stack: LIFO <-> queue: FIFO
 - unlike R, logics are **True** or **False**
 - consider conditions using if/elif
 
-3. Nested List Weight Sum(339): iteration 
-- should understand the functions defined to the object first
+54/59. Spiral matrix 
 
-4. Maximum Depth of Binary Tree (104):iteration 
+76. Minimum Window Substring 
+
+98. Validate Binary Search Tree(x)
+
+101. Symmetric Tree
+- consider different conditions
+- for iteration, can use:
+```
+def cm(left,right):
+   ....
+   return cm(left1,right1) and cm(left2,right2)
+```
+
+104. Maximum Depth of Binary Tree:iteration 
 - **None** is like NA in R,any number/string cannot be **None**.Use **if xx is not None** to determine
 
+165. Compare Version Numbers
 
-5. 1010. Pairs of Songs With Total Durations Divisible by 60(1010)
+289. Game of Life 
+
+339. Nested List Weight Sum: iteration 
+- should understand the functions defined to the object first
+
+1010. Pairs of Songs With Total Durations Divisible by 60
 - cannot use two for loops: time limits
 - use space to reduce time
 
-6. Game of Life (289)
 
-7. Minimum Window Substring (76)
+136
+581
+206
+437
+234
+283
+155
+21. Merge Two Sorted Lists
+keypoint: add self before the function when using iteration within the function
+```
+class Solution:
+    def mergeTwoLists(self, l1, l2):
+        ...
+            l1.next = self.mergeTwoLists(l1.next, l2)
+            return l1
+         ...
+```
 
-8. Spiral matrix (54/59)
+617
+53. Maximum Subarray: treat the previous array as a whole and compare its maximum value with the next
+104
+169
+141
+226
+160
+198
+448
+543
+70. Climbing Stairs
+121
 
-9. Compare Version Numbers(165): need to speed up
+
+
+
+
+
 
 
