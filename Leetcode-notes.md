@@ -39,7 +39,6 @@ print(c)
 
 ```
 
-
 ## list:
 
 ```
@@ -287,6 +286,144 @@ print(end-start)
 [1, 4, 9, 16, 25]
 ```
 
+5. table and count
+
+```
+from collections import Counter
+
+>>> c = Counter('abcasd')
+>>> c
+Counter({'a': 2, 'c': 1, 'b': 1, 's': 1, 'd': 1})
+>>> c2 = Counter(c)
+>>> c2
+Counter({'a': 2, 'c': 1, 'b': 1, 's': 1, 'd': 1})
+
+>>> c = Counter(['apple', 'pear'])
+>>> c['orange']
+0
+
+# elements() 按照counter的计数，重复返回元素
+>>> c = Counter(a=4, b=2, c=0, d=-2)
+>>> list(c.elements())
+['a', 'a', 'a', 'a', 'b', 'b']
+ 
+# most_common(n) 按照counter的计数，按照降序，返回前n项组成的list; n忽略时返回全部
+>>> Counter('abracadabra').most_common(3)
+[('a', 5), ('r', 2), ('b', 2)]
+ 
+# subtract([iterable-or-mapping]) counter按照相应的元素，计数相减
+>>> c = Counter(a=4, b=2, c=0, d=-2)
+>>> d = Counter(a=1, b=2, c=3, d=4)
+>>> c.subtract(d)
+>>> c
+Counter({'a': 3, 'b': 0, 'c': -3, 'd': -6})
+ 
+# update([iterable-or-mapping]) 不同于字典的update方法，这里更新counter时，相同的key的value值相加而不是覆盖
+# 实例化 Counter 时， 实际也是调用这个方法
+ 
+ 
+# Counter 间的数学集合操作
+>>> c = Counter(a=3, b=1, c=5)
+>>> d = Counter(a=1, b=2, d=4)
+>>> c + d                       # counter相加, 相同的key的value相加
+Counter({'c': 5, 'a': 4, 'd': 4, 'b': 3})
+>>> c - d                       # counter相减, 相同的key的value相减，只保留正值得value
+Counter({'c': 5, 'a': 2})
+>>> c & d                       # 交集:  取两者都有的key,value取小的那一个
+Counter({'a': 1, 'b': 1})
+>>> c | d                       # 并集:  汇聚所有的key, key相同的情况下，取大的value
+Counter({'c': 5, 'd': 4, 'a': 3, 'b': 2})
+常见做法:
+sum(c.values())                 # 继承自字典的.values()方法返回values的列表，再求和
+c.clear()                       # 继承自字典的.clear()方法，清空counter
+list(c)                         # 返回key组成的list
+set(c)                          # 返回key组成的set
+dict(c)                         # 转化成字典
+c.items()                       # 转化成(元素，计数值)组成的列表
+Counter(dict(list_of_pairs))    # 从(元素，计数值)组成的列表转化成Counter
+c.most_common()[:-n-1:-1]       # 最小n个计数的(元素，计数值)组成的列表
+c += Counter()                  # 利用counter的相加来去除负值和0的值
+
+```
+
+6. Faster!!!
+
+ - avoid using ```for i in range(len(bag))```, use ```for i in bag``` or ```for index,element in enumerate(bag)```.
+
+ - exchange a and b: a,b = b,a
+
+ - reverse traverse list: ```for elem in bag[::-1]```
+
+ - use list comprehensions: 
+```
+Ex1:
+flattened = []
+for row in matrix:
+    for n in row:
+        flattened.append(n)
+
+flattened = [n for row in matrix for n in row]
+
+Ex2:
+doubled_odds = []
+for n in numbers:
+    if n % 2 == 1:
+        doubled_odds.append(n * 2)
+
+doubled_odds = [n * 2 for n in numbers if n % 2 == 1]
+```
+
+ - use generator: generator表达式的语法类似于python的list comprehension，只是方括号被替换为了圆括号而已。list comprehension和generator表达式的主要区别在于，前者产生全部的list，后者每次仅产生一项，仅在接到请求的时候才会产生输出。因此，generator表达式比list comprehension更加节省内存。如果一个函数至少包含一个yield声明(当然它也可以包含其他yield或return)，那么它就是一个generator。yield和return都会让函数返回一些东西，区别在于，return声明彻底结束一个函数，而yield声明是暂停函数，保存它的所有状态，并且后续被调用后会继续执行。 generator函数被调用的时候，会返回一个iterator对象，但是函数并不会立即开始执行。__iter__()和__next__()方法被自动实现，所以可以使用next()函数对返回的此iterator对象进行迭代。一旦一个generator 执行到yield语句，generator函数暂停，程序控制流被转移到调用方。在对generator的连续调用之间，generator的本地变量和状态会被保存。最终，generator函数终止，再调用generator会引发StopIteration异常。
+
+```
+Ex1:
+>>> my_list = [1, 3, 6, 10]  
+>>> a = (x**2 for x in my_list)  
+>>> print(a)
+<generator object <genexpr> at 0x1103f8150>
+>>> print(next(a))
+1
+>>> print(next(a))
+9
+>>> print(next(a))
+36
+>>> print(next(a))
+100
+>>> print(next(a))
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+StopIteration
+
+Ex2:
+>>> list=[1,2,3,4]
+>>> it = iter(list)
+>>> print(it)
+<list_iterator object at 0x1103ff0f0>
+>>> print(next(it))
+1
+>>> print(next(it))
+2
+>>> print(next(it))
+3
+>>> print(next(it))
+4
+
+Ex3:
+>>> def PowTwoGen(max = 0):  
+        n = 0  
+        while n < max:  
+            yield 2 ** n  
+            n += 1  
+>>> x = PowTwoGen(10)
+>>> x
+<generator object PowTwoGen at 0x1103f8258>
+>>> next(x)
+1
+>>> next(x)
+2
+>>> next(x)
+4
+```
 
 # Leetcode notes
 
@@ -346,85 +483,6 @@ def cm(left,right):
 - use space to reduce time
 
 121. Best Time to Buy and Sell Stock
-Q: why similar codes yield different running times?
-
- - avoid using ```for i in range(len(bag))```, use ```for i in bag``` or ```for index,element in enumerate(bag)```.
-
- - exchange a and b: a,b = b,a
-
- - reverse traverse list: ```for elem in bag[::-1]```
-
- - use list comprehensions: 
-```
-Ex1:
-flattened = []
-for row in matrix:
-    for n in row:
-        flattened.append(n)
-
-flattened = [n for row in matrix for n in row]
-
-Ex2:
-doubled_odds = []
-for n in numbers:
-    if n % 2 == 1:
-        doubled_odds.append(n * 2)
-
-doubled_odds = [n * 2 for n in numbers if n % 2 == 1]
-```
-
-
- - use generator: generator表达式的语法类似于python的list comprehension，只是方括号被替换为了圆括号而已。list comprehension和generator表达式的主要区别在于，前者产生全部的list，后者每次仅产生一项，仅在接到请求的时候才会产生输出。因此，generator表达式比list comprehension更加节省内存。如果一个函数至少包含一个yield声明(当然它也可以包含其他yield或return)，那么它就是一个generator。yield和return都会让函数返回一些东西，区别在于，return声明彻底结束一个函数，而yield声明是暂停函数，保存它的所有状态，并且后续被调用后会继续执行。 generator函数被调用的时候，会返回一个iterator对象，但是函数并不会立即开始执行。__iter__()和__next__()方法被自动实现，所以可以使用next()函数对返回的此iterator对象进行迭代。一旦一个generator 执行到yield语句，generator函数暂停，程序控制流被转移到调用方。在对generator的连续调用之间，generator的本地变量和状态会被保存。最终，generator函数终止，再调用generator会引发StopIteration异常。
-
-```
-Ex1:
->>> my_list = [1, 3, 6, 10]  
->>> a = (x**2 for x in my_list)  
->>> print(a)
-<generator object <genexpr> at 0x1103f8150>
->>> print(next(a))
-1
->>> print(next(a))
-9
->>> print(next(a))
-36
->>> print(next(a))
-100
->>> print(next(a))
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-StopIteration
-
-Ex2:
->>> list=[1,2,3,4]
->>> it = iter(list)
->>> print(it)
-<list_iterator object at 0x1103ff0f0>
->>> print(next(it))
-1
->>> print(next(it))
-2
->>> print(next(it))
-3
->>> print(next(it))
-4
-
-Ex3:
->>> def PowTwoGen(max = 0):  
-        n = 0  
-        while n < max:  
-            yield 2 ** n  
-            n += 1  
->>> x = PowTwoGen(10)
->>> x
-<generator object PowTwoGen at 0x1103f8258>
->>> next(x)
-1
->>> next(x)
-2
->>> next(x)
-4
-```
 
 937. Reorder Data in Log Files
 
