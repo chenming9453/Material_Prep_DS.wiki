@@ -294,6 +294,8 @@ print(end-start)
 - **enumerate** to gain index and elements at the same time
 - Unlike R, **remove, del, pop** will remove elements of the original list, so avoid using them when you do not want to change the original list
 
+7. Reverse integer
+
 20. Valid Parentheses: stack: LIFO <-> queue: FIFO
 - unlike R, logics are **True** or **False**
 - consider conditions using if/elif
