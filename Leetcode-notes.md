@@ -1,5 +1,45 @@
 # Python key points:
 
+## string:
+
+```
+# index
+b = "Hello, World!"
+print(len(b))
+print(b[2:5])
+
+# functions:
+a = "Hello, World!"
+print(a.replace("H", "J"))
+
+txt = "The rain in Spain stays mainly in the plain"
+x = "ain" in txt
+print(x)
+
+a.strip() #removes any whitespace from the beginning or the end
+a.lower()
+a.upper()
+
+print(a.split(",")) # returns ['Hello', ' World!'] split the string and return a list
+
+mixList = ["This" , "is", "a", "sample", 44, 55, 66, "program"] #This_is_a_sample_44_55_66_program
+fullStr = '_'.join([str(elem) for elem in mixList ])
+
+# format:
+quantity = 3
+itemno = 567
+price = 49.95
+myorder = "I want {} pieces of item {} for {} dollars."
+print(myorder.format(quantity, itemno, price))
+
+a = "Hello"
+b = "World"
+c = a + " " + b
+print(c)
+
+```
+
+
 ## list:
 
 ```
