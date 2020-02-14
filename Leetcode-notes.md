@@ -63,6 +63,155 @@ for i in dict.items():
     print(i)
 ```
 
+## numpy
+
+```
+import numpy as np
+import pandas as pd
+array = np.array([[1,2,3],[2,3,4]])
+print(array.ndim) #2
+print(array.shape) #3,4
+print(array.size) #6
+
+a = np.zeros((3,4))
+a = np.ones((3,4),dtype = np.int16)
+b = np.arange(10,16,1).reshape((2,3)) #step = 1, 10 to 15
+c = np.linspace(10,16,6).reshape((2,3)) #len = 6, 10 to 16
+ran = np.random.random((2,4))
+
+print(b+c) #item by item
+print(b[b<12])
+print(b*c)
+print(np.dot(b,c.T)) # 2*3 * (2*3)'
+print(np.sum(ran,axis=1),np.min(ran),np.max(ran)) # row: axis = 0 col: axis = 1
+print(np.cumsum(ran)) #sum from 0 to i
+print(np.diff(ran)) #i - j
+print(np.argmin(b)) # index of the min /np.argmax, np.average, np.median
+print(np.sort(ran))
+print(np.clip(a,11,15)) #a[a<11] = 11, a[a>15] =15
+
+#index:
+A = np.arange(3,15)
+print(A[3]) # 6
+B = np.arange(3,15).reshape((3,4))
+print(B[2]) # [11,12,13,14]
+print(B[1][1],B[1,1],B[1,1:3])
+for row in B:
+    print(row)
+for col in B.T:
+    print(col)
+
+print(A.flattern()) #transform everything to 1 row array
+for item in A.flat:
+    print(item)
+
+#combine:
+A = np.array([1,1,1])
+B = np.array([2,2,2])
+np.vstack((A,B)) #rbind
+np.hstack((A,B)) #cbind
+print(A.shape,A[np.newaxis,:].shape,A[:,np.newaxis].shape) #(3,) (1,3) (3,1)
+C = np.concatenate((A,B,B,A),axis = 0)
+A = np.array([1,1,1])[:,np.newaxis]
+B = np.array([2,2,2])[:,np.newaxis]
+D = np.concatenate((A,B,B,A),axis = 1)
+
+#split
+A = np.arange(12).reshape((3,4))
+np.split(A,2,axis = 1) #3*2 3*2
+
+#copy & deep copy: using "=" to assign value will link the original var to the new var!
+a = np.arange(4).reshape((2,2))
+b = a.copy()
+a[1,1] = 5 #change a won't change b anymore
+```
+
+## pandas(Series & DataFrame)
+```
+s = pd.Series([1,2,3,44,1]) #index and value
+df = pd.DataFrame({'A':1.,
+                   'B': pd.Timestamp('20130102'),
+                   'C': np.array([3]*4,dtype = 'int32'),
+                   'D': pd.Categorical(["test","train","test","train"])})
+
+df.dtypes
+df.index
+df.columns
+df.values
+df.describe()
+df.T
+df.sort_index(axis=1,ascending  = True) #sort by index
+df.sort_values(by='D')
+
+#index:  df.A  df['A'] df[0:3] df['20130102':'20130104']
+dates = pd.date_range('20130101', periods=6)
+df = pd.DataFrame(np.arange(24).reshape((6,4)),index=dates, columns=['A','B','C','D'])
+df.loc[:,['A','B']] #choose A,B columns
+df.iloc[[1,3,5],1:3] #index by location
+df.ix[:3,['A','C']] #index by tag and location, commonly use this one
+df[df.A>8] #similar to R
+
+#assign values
+df.ix[3,'A'] = 15
+df.B[df.A>8] = 0
+df['F'] = np.nan
+df['E'] = pd.Series([1,2,3,4,5,6], index=pd.date_range('20130101',periods=6))
+
+#deal with NaN
+df.dropna(axis=0,how = 'any') #remove any rows with NaN. 'all': remove only all items are NaNs
+df.fillna(value=0)
+np.any(df.isnull()) == True
+
+# in & out
+data = pd.read_csv('student.csv')
+print(data)
+data.to_csv('student.csv')
+
+#concat & merge
+df1 = pd.DataFrame(np.ones((3,4))*0, columns=['a','b','c','d'])
+df2 = pd.DataFrame(np.ones((3,4))*1, columns=['a','b','c','d'])
+df3 = pd.DataFrame(np.ones((3,4))*2, columns=['a','b','c','d'])
+res = pd.concat([df1,df2,df3],axis=0,ignore_index=True)
+
+df1 = pd.DataFrame(np.ones((3,4))*0, columns=['a','b','c','d'], index=[1,2,3])
+df2 = pd.DataFrame(np.ones((3,4))*1, columns=['b','c','d','e'], index=[2,3,4])
+res = pd.concat([df1, df2], axis=0, join='outer') #join = 'inner'
+res = pd.concat([df1, df2], axis=1, join_axes = [df1.index])
+res = df1.append([df2,df3],ignore_index = True) #append only to rows
+
+
+left = pd.DataFrame({'key1': ['K0', 'K0', 'K1', 'K2'],
+                      'key2': ['K0', 'K1', 'K0', 'K1'],
+                      'A': ['A0', 'A1', 'A2', 'A3'],
+                      'B': ['B0', 'B1', 'B2', 'B3']},
+                      index = ['1','2','3','4'])
+right = pd.DataFrame({'key1': ['K0', 'K1', 'K1', 'K2'],
+                       'key2': ['K0', 'K0', 'K0', 'K0'],
+                       'C': ['C0', 'C1', 'C2', 'C3'],
+                       'D': ['D0', 'D1', 'D2', 'D3']},
+                        index = ['1','2','3','4'])
+pd.merge(left, right, on=['key1', 'key2'], how='inner') # outer, left ,right
+df1 = pd.DataFrame({'col1':[0,1], 'col_left':['a','b']})
+df2 = pd.DataFrame({'col1':[1,2,2],'col_right':[2,2,2]})
+pd.merge(df1, df2, on='col1', how='outer', indicator='indicator_column') #create indicator_column to record merge way
+pd.merge(left, right, left_index=True, right_index=True, how='outer') #merge according to index
+
+boys = pd.DataFrame({'k': ['K0', 'K1', 'K2'], 'age': [1, 2, 3]})
+girls = pd.DataFrame({'k': ['K0', 'K0', 'K3'], 'age': [4, 5, 6]})
+pd.merge(boys, girls, on='k', suffixes=['_boy', '_girl'], how='inner') #add suffixes to avoid overlapping
+```
+
+## plot
+```
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+data = pd.Series(np.random.randn(1000),index=np.arange(1000))
+data.cumsum()
+data.plot()
+plt.show()
+```
+
 ## Key Points
 
 1. random sampling with/without replacement:
