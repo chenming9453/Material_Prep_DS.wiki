@@ -425,6 +425,7 @@ Ex3:
 4
 ```
 
+
 # Leetcode notes
 
 1. Two Sum
@@ -447,7 +448,6 @@ class Solution:
             return l1
          ...
 ```
-
 
 53. Maximum Subarray: treat the previous array as a whole and compare its maximum value with the next
 
@@ -485,6 +485,9 @@ def cm(left,right):
 121. Best Time to Buy and Sell Stock
 
 937. Reorder Data in Log Files
+
+1190. Reverse Substrings Between Each Pair of Parentheses
+- for FIFO stack, determine by ")" instead of "("
 
 994
 
@@ -527,10 +530,6 @@ def cm(left,right):
 103
 
 545
-
-
-
-
 
 
 
