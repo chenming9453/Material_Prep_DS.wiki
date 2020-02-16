@@ -432,6 +432,19 @@ Ex3:
 - **enumerate** to gain index and elements at the same time
 - Unlike R, **remove, del, pop** will remove elements of the original list, so avoid using them when you do not want to change the original list
 
+2. Add Two Numbers(Medium)
+- how to recursively update the class:
+
+```
+out = res = ListNode(0)
+#while updating num
+res.next = ListNode(num)
+res = res.next #每次把res链接到新的ListNode上，res会等于最后一个新的ListNode
+#stop updating
+return(out.next) #由于一开始让out = res，所以最后somehow out就能保存整个ListNode的链条
+```
+
+
 7. Reverse integer
 
 20. Valid Parentheses: stack: LIFO <-> queue: FIFO
