@@ -70,6 +70,12 @@ def cm(left,right):
 
 121. Best Time to Buy and Sell Stock
 
+387. First Unique Character in a String
+- new_list = [w for w in slist if c[w] == 1]
+- special case:if n == 0:
+
+412. Fizz Buzz
+
 937. Reorder Data in Log Files
 
 1190. Reverse Substrings Between Each Pair of Parentheses
