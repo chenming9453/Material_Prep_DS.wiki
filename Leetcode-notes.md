@@ -16,6 +16,10 @@ res = res.next #每次把res链接到新的ListNode上，res会等于最后一�
 return(out.next) #由于一开始让out = res，所以最后somehow out就能保存整个ListNode的链条
 ```
 
+3. Longest Substring Without Repeating Characters
+- for substring problem consider left and right points
+- use maxlen to record the largest substring length 
+
 7. Reverse integer
 
 13. Roman to Integer
