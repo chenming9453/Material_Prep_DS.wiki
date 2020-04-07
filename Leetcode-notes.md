@@ -8,7 +8,9 @@
 ## Dynamic Programming:
 
 5.
+
 121. Best Time to Buy and Sell Stock
+
 70. Climbing Stairs
 
 ## Math:
@@ -28,7 +30,9 @@ return(out.next) #由于一开始让out = res，所以最后somehow out就能保
 9.
 
 ## String
-6. 
+
+6. ZigZag Conversion(Median)
+
 13. Roman to Integer
 
 ## Tree
