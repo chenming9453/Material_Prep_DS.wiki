@@ -1,3 +1,10 @@
+# General testing methods:
+- mean: t-test, paired t-test
+- proportion: binomial pooled SE?
+- rank:
+- distribution:
+
+
 # PM
 
 ## Estimation questions: similar to consulting
@@ -25,53 +32,66 @@
 - How would you improve it?
 
 ## Case questions: similar to consulting but should focus on the users and products
-1. use framework
+1. use a framework
 2. product metrics: User Acquisition; Activity; Conversion & Retention; Money
 3. Measuring: 
-- Usability Testing: This generally won’t give you true metrics, but it can help you understand the why. Why are customers leaving your site at a certain point?
-- Customer Feedback: Feedback can come in from social networks, customer support pages, or surveys. Like usability testing, this will generally be more powerful in offer context to understand metrics than in gathering numbers.
+- Usability Testing: This generally won’t give you true metrics, but it can help you understand why. Why are customers leaving your site at a certain point?
+- Customer Feedback: Feedback can come in from social networks, customer support pages, or surveys. Like usability testing, this will generally be more powerful in offer context to understand metrics than in gathering numbers. (user experience research, focus group and surveys, human evaluation)
 - Traffic Analysis: Tools such as Google Analytics can help companies understand how users are interacting with the website.
-- Internal Logs: Logging information directly can help a company understand user behavior at a deeper level than simple traffic analysis.
-- A/B Testing: A/B Testing can help a company understand the impact of a particular change by comparing the behavior of users who have a feature to those who don’t. 
+- Internal Logs: Logging information directly can help a company understand user behavior at a deeper level than simple traffic analysis. (some retrospective analysis)
+- A/B Testing: A/B Testing can help a company understand the impact of a particular change by comparing the behavior of users who have a feature for those who don’t. 
 
 # A/B test 
 
+Procedure: select treatment/ctrl units -> determine the metrics -> determine the hypothesis -> determine contrl variables -> prepare data for test - > run test -> analyze results
+
 ## terminology: 
- 1. individual: unit
- 2. experimental variable(independent/treatment variable), target variable(outcome), control variable(predictor), and lurking variable(confounder)
- 3. learning effect: people get adaptive to the treatment
+ - individual: unit
+ - Treatment and control group
+ - target variable(outcome), experimental variable(independent/treatment variable): which you change to see how it affects the target variable; control variables(which are predictor variables in modeling) are used to make sure treatment and control groups are similar in general; lurking variable(confounder)
+ - learning effect: people get adaptive to the treatment
 
 ## Overview:
- 1. When not to use the A/B test: if the change is too large; if the control/test group cannot be decided only by the change. if the testing time is too long(need to observe at least one cycle)/cost is too high/. if something is missing.
+
+ 1. When not to use the A/B test: if the change is too large; if the control/test group cannot be decided only by the change. If the testing time is too long(need to observe at least one cycle)/cost is too high/. If something is missing.
  
  2. A/B test gives you broad and quantitative data
  
- 3. how to select control variables: list variables -> collect data -> test correlation between ctrl and target variables -> test correlation between ctrl variables
+ 3. how to select control variables: list variables -> data available? -> logic connection between ctrl and target variable -> test correlation between ctrl and target variables -> test correlation between ctrl variables to aviod similar variables
  
- 4. experiment design: randomized design & matched pair design(when observations are small & expensive)
+ 4. experiment design: randomized design & matched pair design(when observations are small & expensive, reduce bias and increase confidence)
  
  5. randomized design: the unit of diversion, population, duration, and size
+ - t-test for the mean
  
  6. matched-pair design: need to choose the test units first, then assign the control units accordingly. so how to choose the test units: identify outliers, # of treatment units, randomly select
- 
+ - select treatment units: identify outliers -> decide the # of units -> randomly select 
+ - select ctrl units: match each treatment unit with the same values of the control variable(KD tree for distance score). if we want to use multiple ctrl units, we need to balance between the average distance and more ctrl units.
+ - paired t-test
+
+
 ## choose metrics
 
- 7. how to generate metrics: defining customer funnel, external data, UES(user experiment study), focus group, survey(less depth, more people), retrospective analysis, experiments
+ -  decide how you going to use the metrics: invariant checking(should not change, control variables); evaluation(high-level business metrics, detailed matrics )
+
+ - how to generate metrics: defining customer funnel, external data, UES(user experiment study), focus group, survey(less depth, more people), retrospective analysis, experiments
  
- 8. metrics: filtering, segmenting, summary(sums&counts,distribution(retrospective analysis),probablities&rates,ratios) -> sensitivity and robustness: experiment or retrospective , A/A test(sanity check) within A/B test can be used to examine the variability(can also use empirical methods to estimate variance) of metrics
+ - metrics: filtering, segmenting, summary(sums&counts,distribution(retrospective analysis),probablities&rates,ratios) -> sensitivity and robustness: experiment or retrospective , A/A test(sanity check) within A/B test can be used to examine the variability(can also use empirical methods to estimate variance) of metrics
  
+ ## size and power
+
  ## Design experiment
  
- 9. Diversion: consistency(to what level can the objective notice the difference), ethical(additional information collected might be related to identification), variability(unit of analysis and unit of diversion)
+ - Diversion: consistency(to what level can the objective notice the difference), ethical(additional information collected might be related to identification), variability(unit of analysis and unit of diversion)
  
- 10. intra-user experiments(treatment/control to the same person), inter-user experiments(different people for treatment/control)
+ - intra-user experiments(treatment/control to the same person), inter-user experiments(different people for treatment/control)
  
- 11. cohort or population: cohort in within the population, use cohort when: anything requiring the user to be established
+ - cohort or population: cohort in within the population, use the cohort when: anything requiring the user to be established
  
- 12. things keep changing over time, use pre(A/A test)/pro(A/A test)-periods together with the cohort to solve learning effect 
+ - things keep changing over time, use pre(A/A test)/pro(A/A test)-periods together with the cohort to solve learning effect 
  
  ## Analyze results
  
- 13. sanity checks: choose invariant metrics(should not differ between treatment & control ) -> check invariants(CI)
+ - sanity checks: choose invariant metrics(should not differ between treatment & control ) -> check invariants(CI)
  
- 14. multiple metrics: multiple comparision to adjust significance level; direction; overall evaluation criteria(OEC)
+ - multiple metrics: multiple comparisons to adjust significance level; direction; overall evaluation criteria(OEC)
