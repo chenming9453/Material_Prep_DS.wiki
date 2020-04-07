@@ -1,8 +1,11 @@
 # General testing methods:
-- mean: t-test, paired t-test
-- proportion: binomial pooled SE?
-- rank:
+- mean: t-test, paired t-test, z-test
+- probability: binomial pooled SE?
+- median/percentile/ratios: depends
+- count/difference: normal(maybe)
+- rates: Poisson
 - distribution:
+- nonparametric: sign test?
 
 
 # PM
@@ -65,8 +68,11 @@ Procedure: select treatment/ctrl units -> determine the metrics -> determine the
  - t-test for the mean
  
  6. matched-pair design: need to choose the test units first, then assign the control units accordingly. so how to choose the test units: identify outliers, # of treatment units, randomly select
+
  - select treatment units: identify outliers -> decide the # of units -> randomly select 
+
  - select ctrl units: match each treatment unit with the same values of the control variable(KD tree for distance score). if we want to use multiple ctrl units, we need to balance between the average distance and more ctrl units.
+
  - paired t-test
 
 
@@ -74,13 +80,27 @@ Procedure: select treatment/ctrl units -> determine the metrics -> determine the
 
  -  decide how you going to use the metrics: invariant checking(should not change, control variables); evaluation(high-level business metrics, detailed matrics )
 
- - how to generate metrics: defining customer funnel, external data, UES(user experiment study), focus group, survey(less depth, more people), retrospective analysis, experiments
+ - how to generate metrics: defining customer funnel, good for brainstorming: external data, UES(user experiment study), focus group, survey(less depth, more people), retrospective analysis, experiments
  
- - metrics: filtering, segmenting, summary(sums&counts,distribution(retrospective analysis),probablities&rates,ratios) -> sensitivity and robustness: experiment or retrospective , A/A test(sanity check) within A/B test can be used to examine the variability(can also use empirical methods to estimate variance) of metrics
+ - filtering(outliers, stranger data -> de-bias the data) & segmenting(used to check if the filtering lead new bias)
  
- ## size and power
+ - summary(sums&counts, retrospective analysis to understand the distribution of the metrics like means, medians and percentiles probablities&rates, ratios) 
 
- ## Design experiment
+ - sensitivity and robustness(ex mean is sensitive to outliers): experiment or retrospective(log files)
+
+ - absolute or relative differences
+
+ - variability: theoretically or empirically, nonparametric way like sign test or nonparametric CI; When the distribution is messy, usually the theoretical variance underestimates the true variance, -> estimate the variance empirically: use A/A test to calculate the empirical underlying variability of metrics. bootstrap with a large A/A test or hundreds of small A/A tests. if the analytical variance doesn't agree with bootstrap results then we need to consider many A/A tests.
+ 
+## Design experiment
+
+ 1. Choose object
+
+ 2. Choose population
+
+ 3. Size
+
+ 4. Duration
  
  - Diversion: consistency(to what level can the objective notice the difference), ethical(additional information collected might be related to identification), variability(unit of analysis and unit of diversion)
  
@@ -90,7 +110,7 @@ Procedure: select treatment/ctrl units -> determine the metrics -> determine the
  
  - things keep changing over time, use pre(A/A test)/pro(A/A test)-periods together with the cohort to solve learning effect 
  
- ## Analyze results
+## Analyze results
  
  - sanity checks: choose invariant metrics(should not differ between treatment & control ) -> check invariants(CI)
  
