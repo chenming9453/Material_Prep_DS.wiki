@@ -94,24 +94,32 @@ Procedure: select treatment/ctrl units -> determine the metrics -> determine the
  
 ## Design experiment
 
- 1. Choose object
+ 1. Choose the object: the unit of diversion can be individual, user id, event, etc. 
+ - consistency of diversion: to what level can the objective notice the difference, depending on what you want to measure.
+ - ethical considerations: additional information collected might be related to identification
+ - variability: unit of analysis != unit of diversion and correlation(violence of independence) will increase variability. When the unit of analysis == the unit of diversion, variability tends to be lower and closer to the analytical estimate.
 
  2. Choose population
+ - intra-user experiments(treatment/control to the same person): careful choose the time window, learning issue 
+ - inter-user experiments(different people for treatment/control): target population, 
+ - cohort: define the entering class, and only look at users who entered the experiment on both sides around the same time, harder to analyze, use it if want to study user stability 
 
  3. Size
-
- 4. Duration
+ - Pilot studies to understand the sizing triggering
  
- - Diversion: consistency(to what level can the objective notice the difference), ethical(additional information collected might be related to identification), variability(unit of analysis and unit of diversion)
- 
- - intra-user experiments(treatment/control to the same person), inter-user experiments(different people for treatment/control)
- 
- - cohort or population: cohort in within the population, use the cohort when: anything requiring the user to be established
- 
- - things keep changing over time, use pre(A/A test)/pro(A/A test)-periods together with the cohort to solve learning effect 
+ 4. Duration v.s. exposure
+ - holiday? weekday or weekends?
+ - To compare multiple studies, running at the same time but each with a proportion of exposure 
+ - more exposure at the same time, less duration if the event sample size is the same
+ - learning effect: things keep changing over time, take time to understand it. need to choose diversion of unit wisely, use small cohort with a certain dosage and follow up for a long time will be ideal. use pre(A/A test)/post(A/A test)-periods together with the cohort to solve the learning effect. pre-A/A test allows us to account for the inherent system or population variability. Post-A/A test allows us to attribute the variability to the learning effect.
  
 ## Analyze results
- 
- - sanity checks: choose invariant metrics(should not differ between treatment & control ) -> check invariants(CI)
- 
- - multiple metrics: multiple comparisons to adjust significance level; direction; overall evaluation criteria(OEC)
+ - sanity checks: choose invariant metrics(should not differ between treatment & control ) -> check invariants(CI). If sanity checks fail, do not continue -> examine the technical issue, retrospective study, pre/post studies,  
+ - single metric: make business decisions based on magnitude, direction, and significance
+ - multiple metrics: to adjust significance level: multiple comparisons(assume independence), or control familywise error rate(control the probability that any metric shows a false positive, more rigorous than FDR) or FDR(in every experiment, allows # false positives); direction consistency; overall evaluation criteria(OEC) helps to make a decision, but can be very tricky.
+ - Draw conclusions: statistically and practically significant changes. Do you understand the change? do you want to launch the change? 
+ - Gotchas(changes over time): effects could be un-repeatable even statistically significant. use holdback: a small group of users who remains unchanged to track the differences over time. Users will change their behavior-> use pre/post-A/A + cohort.
+
+
+
+
