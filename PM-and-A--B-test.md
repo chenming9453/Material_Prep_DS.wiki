@@ -1,3 +1,41 @@
+# PM
+
+## Estimation questions: similar to consulting
+
+## Product questions:
+
+1. Design a product
+- ask questions to understand the problem
+- provide a structure
+- identify the users and customers
+- What are the use cases? Why are they using this product? What are their goals?
+- How well is the current product doing for their use cases? Are there obvious weak spots?
+
+2. Improve a product
+- What is the goal of the product?
+- What problems does the product face?
+- How would you solve this problem?
+- How would you implement these solutions?
+- How would you validate your solution?
+
+3. Favorite Product
+- What problems does the product solve for the user?
+- How does the product accomplish these goals? What makes it “neat”? What makes users fall in love with the product?
+- How does it compare to the alternatives?
+- How would you improve it?
+
+## Case questions: similar to consulting but should focus on the users and products
+1. use framework
+2. product metrics: User Acquisition; Activity; Conversion & Retention; Money
+3. Measuring: 
+- Usability Testing: This generally won’t give you true metrics, but it can help you understand the why. Why are customers leaving your site at a certain point?
+- Customer Feedback: Feedback can come in from social networks, customer support pages, or surveys. Like usability testing, this will generally be more powerful in offer context to understand metrics than in gathering numbers.
+- Traffic Analysis: Tools such as Google Analytics can help companies understand how users are interacting with the website.
+- Internal Logs: Logging information directly can help a company understand user behavior at a deeper level than simple traffic analysis.
+- A/B Testing: A/B Testing can help a company understand the impact of a particular change by comparing the behavior of users who have a feature to those who don’t. 
+
+# A/B test 
+
 ## terminology: 
  1. individual: unit
  2. experimental variable(independent/treatment variable), target variable(outcome), control variable(predictor), and lurking variable(confounder)
