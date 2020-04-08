@@ -1,4 +1,13 @@
-1. basic syntex: **SELECT** west **AS** "West Region", **LIMIT** 100, **WHERE**,  **ORDER BY** XX **(DESC)**, 
+1. basic syntex: 
+
+**SELECT** west **AS** "West Region",
+
+**LIMIT** 100,
+
+**WHERE**, 
+
+**ORDER BY** XX **(DESC)**, 
+
 2. logic:
  - Equal to	**=**
  - Not equal to **!=**
