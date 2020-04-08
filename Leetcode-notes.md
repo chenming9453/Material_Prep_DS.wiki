@@ -16,6 +16,7 @@
 ## Math:
 
 2. Add Two Numbers(Medium)
+
 - how to recursively update the class:
 
 ```
@@ -24,7 +25,7 @@ out = res = ListNode(0)
 res.next = ListNode(num)
 res = res.next #每次把res链接到新的ListNode上，res会等于最后一个新的ListNode
 #stop updating
-return(out.next) #由于一开始让out = res，所以最后somehow out就能保存整个ListNode的链条
+return(out.next) #由于一开始让out = res，所以最后somehow return(out.next)就能循环整个ListNode的next的链条
 ```
 
 9.
@@ -101,11 +102,13 @@ def cm(left,right):
 22
 
 ## Design
+
 146.
 
 155.
 
 ## Sort
+
 56.
 
 147.
