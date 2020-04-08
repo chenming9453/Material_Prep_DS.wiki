@@ -4,9 +4,12 @@
 - median/percentile/ratios: depends
 - count/difference: normal(maybe)
 - rates: Poisson
-- distribution:
+- distribution: Kolmogorov-Smirnov test(to compare two empirical data distributions, or to compare one empirical
+data distribution to any reference distribution. It’s based on comparing two cumulative
+distribution functions (CDFs))
+- Gaussian distribution: Shapiro-Wilk test 
 - sign: nonparametric: sign test to test the sign of difference
-- rank: The Wilcoxon signed-rank test is a non-parametric statistical hypothesis test used to compare two related samples, matched samples, or repeated measurements on a single sample to assess whether their population mean ranks differ 
+- rank: The Wilcoxon signed-rank test is a non-parametric statistical hypothesis test used to compare two related samples, matched samples, or repeated measurements on a single sample to assess whether their population mean ranks differ, compares the medians of two distributions. The Mann-Whitney U test is similar to the Wilcoxon test, but can be used to compare multiple samples that aren’t necessarily paired
 
 
 # PM
