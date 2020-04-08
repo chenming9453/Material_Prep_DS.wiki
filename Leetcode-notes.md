@@ -1,8 +1,11 @@
 # Leetcode notes
 
 ## Array:
+
 11.
+
 15.
+
 238.
 
 ## Dynamic Programming:
@@ -32,12 +35,14 @@ return(out.next) #由于一开始让out = res，所以最后somehow return(out.n
 
 ## String
 
-6. ZigZag Conversion(Median)
+6. ZigZag Conversion(Median)：
 
 13. Roman to Integer
 
 ## Tree
+
 96
+
 104
 
 ## Hash Table
@@ -55,7 +60,6 @@ return(out.next) #由于一开始让out = res，所以最后somehow return(out.n
 104. Maximum Depth of Binary Tree:iteration 
 - **None** is like NA in R,any number/string cannot be **None**.Use **if xx is not None** to determine
 
-
 200
 
 ## Breadth-first Search:
@@ -63,6 +67,7 @@ return(out.next) #由于一开始让out = res，所以最后somehow return(out.n
 101. Symmetric Tree
 - consider different conditions
 - for iteration, can use:
+
 ```
 def cm(left,right):
    ....
@@ -75,16 +80,23 @@ def cm(left,right):
 
 
 ## Binary Search:
+
 33
+
 167
 
 ## Greedy:
+
 122
+
 406
 
 ## Two Pointers:
+
 11
+
 344
+
 3
 
 ## stack:
