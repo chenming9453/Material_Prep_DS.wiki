@@ -2,15 +2,15 @@
 
 ## Array:
 
-11.
+11. Container With Most Water
 
-15.
+15. 3Sum
 
-238.
+238. Product of Array Except Self
 
 ## Dynamic Programming:
 
-5.
+5.Longest Palindromic Substring
 
 121. Best Time to Buy and Sell Stock
 
@@ -146,7 +146,7 @@ def cm(left,right):
 
 53. Maximum Subarray: treat the previous array as a whole and compare its maximum value with the next
 
-169
+169. Majority Element
 
 ## Recursion:
 
