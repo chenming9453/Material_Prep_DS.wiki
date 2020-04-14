@@ -31,11 +31,11 @@ res = res.next #每次把res链接到新的ListNode上，res会等于最后一�
 return(out.next) #由于一开始让out = res，所以最后somehow return(out.next)就能循环整个ListNode的next的链条
 ```
 
-9.
+9. Palindrome Number
 
 ## String
 
-6. ZigZag Conversion(Median)：
+6. ZigZag Conversion(Median)
 
 13. Roman to Integer
 
@@ -93,11 +93,9 @@ def cm(left,right):
 
 ## Two Pointers:
 
-11
+344. Reverse String
 
-344
-
-3
+3. Longest Substring Without Repeating Characters
 
 ## stack:
 
